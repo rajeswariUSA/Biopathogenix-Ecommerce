@@ -50,7 +50,7 @@ export type CheckoutPayload = {
 async function authFetch(path: string, options: RequestInit = {}) {
   const token = getAccessToken();
   if (!token) {
-    throw new Error("Not authenticated");
+    throw new Error("Please log in to continue with checkout");
   }
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -64,7 +64,7 @@ async function authFetch(path: string, options: RequestInit = {}) {
 
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}));
-    throw new Error(payload?.message || payload?.error || "Request failed");
+    throw new Error(payload?.message || payload?.error || "Request failed. Please try again.");
   }
 
   return response.json();
